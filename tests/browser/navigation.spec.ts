@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { clockTest } from './clock'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const day = (page: Page, value: string) => page.locator(`[data-day="${value}"]`)
@@ -92,22 +93,33 @@ test('a pointer held across a turn cannot select a newly printed date', async ({
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
-test('the replay starts in date order without a leftover sort menu or animation', async ({
-  page,
-}) => {
-  await button(page, 'By date').click()
-  await button(page, 'By price').click()
-  await button(page, 'By price').click()
-  await expect(page.locator('.sort-options')).toBeVisible()
-  await page.keyboard.press('r')
-  await expect(button(page, 'Exit replay')).toBeVisible()
-  expect(
-    await page
-      .locator('.charge')
-      .evaluateAll((nodes) => nodes.flatMap((node) => node.getAnimations()).length),
-  ).toBe(0)
-  await expect(page.locator('.sort-options')).toHaveCount(0)
-  await expect(page.locator('.charge-name').first()).toHaveText('Spotify')
-  await page.keyboard.press('Escape')
-  await expect(page.locator('.charge-name').first()).toHaveText('Netflix')
-})
+clockTest(
+  'the replay starts in date order without a leftover sort menu or animation',
+  async ({ page }) => {
+    const firstCharge = page.locator('.charge-name').first()
+    const exit = button(page, 'Exit replay')
+    await button(page, 'By date').click()
+    await button(page, 'By price').click()
+    await button(page, 'By price').click()
+    await expect(page.locator('.sort-options')).toBeVisible()
+    await page.keyboard.press('r')
+    await expect(exit).toBeVisible()
+    expect(
+      await page
+        .locator('.charge')
+        .evaluateAll((nodes) => nodes.flatMap((node) => node.getAnimations()).length),
+    ).toBe(0)
+    await expect(page.locator('.sort-options')).toHaveCount(0)
+    await expect(firstCharge).toHaveText('Spotify')
+
+    // The first playback callback sets the time origin. Cross into January before exiting.
+    await page.clock.runFor(40)
+    await page.clock.fastForward(2500)
+    await expect(firstCharge).toHaveText('Notion')
+    await expect(exit).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(exit).toHaveCount(0)
+    await expect(button(page, 'Choose month, December 2026')).toBeVisible()
+    await expect(firstCharge).toHaveText('Netflix')
+  },
+)

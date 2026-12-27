@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { clockTest } from './clock'
 
 function button(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true })
@@ -12,21 +13,25 @@ test.beforeEach(async ({ page }) => {
   await expect(button(page, 'Next month')).toBeVisible()
 })
 
-test('the December to January interaction and return trip', async ({ page }) => {
+clockTest('the December to January interaction and return trip', async ({ page }) => {
   const agenda = page.getByRole('region', { name: 'Upcoming payments' })
   await expect(page.locator('.balance .sr')).toHaveText('$58.97 Remaining this month')
   await expect(agenda.locator('.charge')).toHaveCount(4)
   await expect(agenda).toContainText('Tomorrow, Dec 18')
   await expect(page.getByRole('button', { name: /December 2, 2026, Notion, paid/ })).toBeVisible()
   await button(page, 'Next month').click()
+  await page.clock.runFor(40)
   await expect(page.locator('.leaf')).toHaveAttribute('aria-busy', 'true')
+  await page.clock.fastForward(1000)
   await expect(button(page, 'Choose month, January 2027')).toBeVisible()
+  await expect(page.locator('.leaf')).toHaveAttribute('aria-busy', 'false')
   await expect(page.locator('.balance .sr')).toHaveText('$73.96 Due in January')
   await expect(agenda.locator('.charge')).toHaveCount(6)
   await expect(agenda.locator('.charge').first()).toContainText('Saturday, Jan 2')
   await agenda.locator('.charges').evaluate((node) => node.scrollTo(0, node.scrollHeight))
   await expect(agenda.locator('.charge').last()).toBeInViewport()
   await button(page, 'Previous month').click()
+  await page.clock.fastForward(1000)
   await expect(button(page, 'Choose month, December 2026')).toBeVisible()
   await expect(page.locator('.balance .sr')).toHaveText('$58.97 Remaining this month')
   await expect(agenda.locator('.charge').first()).toBeInViewport()
