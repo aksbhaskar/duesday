@@ -8,3 +8,6 @@ coverage/
 *.log
 *.tsbuildinfo
 .vite/
+AGENTS.md
+.Codex/
+settings.local.json
