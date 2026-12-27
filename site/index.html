@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Duesday, a free subscription calendar with a reversible page curl. Get the MIT source, standalone app, or React component."
+    />
+    <title>Duesday · Open source</title>
+    <link rel="icon" type="image/svg+xml" href="../public/duesday.svg" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-3" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="12" height="12" rx="3" />
+        <path d="M14 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v6a2 2 0 0 0 2 2" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="M6 5a1.6 1.6 0 0 1 2.4-1.4l12 7a1.6 1.6 0 0 1 0 2.8l-12 7A1.6 1.6 0 0 1 6 19Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" /></symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.3" />
+        <path d="m16 16 5 5" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="./"
+        ><img src="../public/duesday.svg" alt="" width="36" height="36" />Duesday</a
+      >
+      <nav aria-label="Project">
+        <a href="#files">Source</a>
+        <a href="#file=docs/component.md">React component</a>
+        <a class="app-link" href="../"
+          >Open app<svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="headline">
+        <div class="words">
+          <div class="metadata">
+            <span class="live-dot"></span> <span data-version>v1.1.2</span
+            ><span class="separator">/</span><a href="#file=LICENSE">MIT license</a>
+          </div>
+          <h1 id="headline">A paper calendar for subscriptions.</h1>
+          <p>
+            Turn the page to see what’s due. Track renewals on your device, or use the calendar in
+            your own React app.
+          </p>
+          <div class="actions">
+            <a class="primary" href="../duesday-source.zip" download
+              ><svg aria-hidden="true"><use href="#download" /></svg>Download source</a
+            >
+            <a href="../?replay"
+              ><svg aria-hidden="true"><use href="#play" /></svg>See it in action</a
+            >
+          </div>
+          <div class="get-code">
+            <div class="choices" role="group" aria-label="Choose a command">
+              <button type="button" data-command="git" aria-pressed="true">Git clone</button>
+              <button type="button" data-command="npm" aria-pressed="false">React install</button>
+            </div>
+            <p class="file-step">
+              <a download id="command-file" href="../duesday.bundle">Download the Git bundle</a>
+              and run this in its folder.
+            </p>
+            <div class="command">
+              <code id="command"></code>
+              <button
+                type="button"
+                id="copy-command"
+                aria-label="Copy command"
+                title="Copy command"
+              >
+                <svg aria-hidden="true"><use href="#copy" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <figure>
+          <div id="model" class="leaf" title="Drag the page or use the slider" aria-hidden="true">
+            <div class="leaf-paper"></div>
+            <canvas class="leaf-face" width="1140" height="1020"></canvas>
+            <canvas class="leaf-turn" width="1296" height="1770"></canvas>
+          </div>
+          <figcaption>
+            <button type="button" id="flip" aria-label="Play page turn">
+              <svg aria-hidden="true"><use href="#play" /></svg>
+            </button>
+            <input
+              id="scrub"
+              aria-label="Page turn position"
+              type="range"
+              min="0"
+              max="783"
+              value="0"
+            />
+            <output for="scrub" aria-live="off">0 ms</output>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="files" aria-labelledby="source-title">
+        <div class="section-title">
+          <h2 id="source-title">Source code</h2>
+          <div class="revision" id="revision"></div>
+        </div>
+        <div id="explorer">
+          <aside>
+            <div class="find">
+              <svg aria-hidden="true"><use href="#search" /></svg>
+              <input
+                type="search"
+                id="find-file"
+                placeholder="Find a file"
+                aria-label="Find a file"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <kbd>/</kbd>
+            </div>
+            <nav id="tree" aria-label="Project files"></nav>
+          </aside>
+          <div class="viewer">
+            <div class="file-head">
+              <select id="choose-file" aria-label="Open a file"></select>
+              <h3 id="file-path">README.md</h3>
+              <button id="view-mode" type="button">Raw</button>
+              <button id="copy-code" type="button" aria-label="Copy file" title="Copy file">
+                <svg aria-hidden="true"><use href="#copy" /></svg>
+              </button>
+              <a id="download-file" aria-label="Download file" title="Download file" download
+                ><svg aria-hidden="true"><use href="#download" /></svg
+              ></a>
+            </div>
+            <div class="file-body" aria-labelledby="file-path" tabindex="0" role="region">
+              <div class="placeholder">Loading files…</div>
+              <noscript
+                ><p>
+                  Enable JavaScript to browse the files or download the source archive above.
+                </p></noscript
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="downloads" aria-labelledby="release-title">
+        <h2 id="release-title">Release files</h2>
+        <p>
+          Use the standalone page offline, install the component, or take a copy of the repository.
+        </p>
+        <div id="artifacts">
+          <a download href="../duesday-source.zip"
+            ><span>Source code</span><code>duesday-source.zip</code></a
+          >
+          <a download href="../duesday.bundle"
+            ><span>Git bundle</span><code>duesday.bundle</code></a
+          >
+          <a download href="../duesday-calendar-1.1.2.tgz" id="tarball"
+            ><span>React component</span><code>duesday-calendar-1.1.2.tgz</code></a
+          >
+          <a download href="../duesday.html"
+            ><span>Standalone app</span><code>duesday.html</code></a
+          >
+          <a download href="../duesday.mp4"
+            ><span>Five-second demo</span><code>duesday.mp4</code></a
+          >
+          <a download href="../SHA256SUMS.txt"
+            ><span>File checksums</span><code>SHA256SUMS.txt</code></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Duesday · <a href="#file=LICENSE">MIT license</a></p>
+      <p><a href="#file=CONTRIBUTING.md">Contribute</a> <a href="licenses.txt">Licenses</a></p>
+    </footer>
+    <div id="notice" role="status"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#283130"/>
+      <stop offset="1" stop-color="#101413"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".6" y2="1">
+      <stop stop-color="#fdfefe"/>
+      <stop offset="1" stop-color="#bdc8c8"/>
+    </linearGradient>
+    <linearGradient id="wire">
+      <stop stop-color="#a9adad"/>
+      <stop offset=".38" stop-color="white"/>
+      <stop offset=".86" stop-color="#717676"/>
+      <stop offset="1" stop-color="#c2c7c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#base)"/>
+  <rect x="22" y="31" width="84" height="77" rx="14" fill="#40d5a4"/>
+  <path d="M22 42Q22 27 37 27H91Q106 27 106 42V71L75 101H37Q22 101 22 86Z" fill="white"/>
+  <path d="M106 70 74 101Q80 99 80 92V83Q80 75 88 75H96Q103 75 106 70Z" fill="url(#fold)"/>
+  <path d="M38 27H90" fill="none" stroke="#292e2e" stroke-width="9" stroke-linecap="round" transform="translate(0 7)" stroke-dasharray=".01 17.32"/>
+  <g fill="url(#wire)">
+    <rect x="34.8" y="19" width="6.4" height="17" rx="3.2"/>
+    <rect x="52.1" y="19" width="6.4" height="17" rx="3.2"/>
+    <rect x="69.5" y="19" width="6.4" height="17" rx="3.2"/>
+    <rect x="86.8" y="19" width="6.4" height="17" rx="3.2"/>
+  </g>
+  <path d="M40 57 50 50V80M62 50H84L69 80" fill="none" stroke="#121615" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

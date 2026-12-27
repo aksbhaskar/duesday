@@ -1,0 +1,134 @@
+@font-face {
+  font-family: 'Duesday Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-standard-normal.woff2') format('woff2');
+}
+
+.leaf {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 380/340;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.leaf:active {
+  cursor: grabbing;
+}
+.leaf-paper,
+.leaf-face,
+.leaf-controls {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.leaf canvas,
+.leaf-paper {
+  pointer-events: none;
+}
+.leaf-paper {
+  background: white;
+  border-radius: 5.85% / 6.55%;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.075),
+    0 1.7px 1.9px rgba(0, 0, 0, 0.07),
+    0 3px 0 -0.25px #f5f5f5,
+    0 3px 0 0.6px #dedede,
+    0 5px 0 -0.35px #fafafa,
+    0 5px 0 0.45px #dedede,
+    0 8px 0 -0.7px #f0f0f0,
+    0 8px 0 0.05px #dedede,
+    0 10px 12px -4px rgba(0, 0, 0, 0.045),
+    0 18px 38px -9px rgba(0, 0, 0, 0.066);
+}
+.leaf-turn {
+  position: absolute;
+  width: 113.6842105%;
+  height: 173.5294118%;
+  top: -64.7058824%;
+  left: -6.8421053%;
+}
+.leaf-controls button {
+  position: absolute;
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  box-shadow: none;
+  appearance: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border-radius: 3cqw;
+  transform: translate(-50%, -50%);
+  -webkit-touch-callout: none;
+}
+.leaf-controls button:focus-visible {
+  outline: 2px solid #1b73ce;
+  outline-offset: -2px;
+}
+.leaf-arrow,
+.leaf-title {
+  top: 11.18%;
+  height: 13%;
+}
+.leaf-title {
+  left: 30%;
+  width: 55%;
+}
+.leaf-arrow {
+  width: 11.8%;
+}
+.leaf-arrow[data-arrow='-1'] {
+  left: 80.42%;
+}
+.leaf-arrow[data-arrow='1'] {
+  left: 92.29%;
+}
+.leaf-arrow::before,
+.leaf-arrow span,
+.leaf-day::before,
+.leaf-title::before {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  opacity: 0;
+  background: rgb(20 20 38 / 5%);
+  transition: opacity 160ms;
+}
+.leaf-day::before {
+  inset: 6%;
+  border-radius: 32%;
+}
+.leaf-title::before {
+  inset: 9% 0;
+  border-radius: 2.8cqw;
+}
+@media (hover: hover) {
+  .leaf[aria-busy='false'] button:hover::before {
+    opacity: 0.72;
+  }
+}
+.leaf button:active::before {
+  opacity: 1;
+  transition: none;
+}
+.leaf[aria-busy='true'] .leaf-controls button::before {
+  opacity: 0;
+}
+.leaf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
